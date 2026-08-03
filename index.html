@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>i love nwantiti too much</title>
+<meta name="description" content="One button. One destiny. A random cover or remix of Love Nwantiti, every single time.">
+<meta property="og:title" content="i love nwantiti too much">
+<meta property="og:description" content="Click the button. Spin the wheel. Get a random Love Nwantiti remix. ah ah ah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a0f2e; --paper:#fff8f0;
+    --p1:#ff5e8a; --p2:#ff9d3c; --p3:#a45cff; --p4:#ffd23f; --p5:#37d9c9;
+    --disp:"Fredoka",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:var(--body);color:var(--ink);min-height:100dvh;overflow-x:hidden;
+    background:linear-gradient(125deg,#ff9d3c,#ff5e8a 32%,#a45cff 66%,#37d9c9);
+    background-size:300% 300%;animation:sky 18s ease infinite;
+    display:flex;flex-direction:column;align-items:center;
+    padding:26px 18px calc(env(safe-area-inset-bottom,0px) + 40px);
+  }
+  @keyframes sky{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @media (prefers-reduced-motion: reduce){ body{animation:none} }
+
+  .wrap{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center}
+
+  /* ---- header ---- */
+  .title{font-family:var(--disp);font-weight:700;color:#fff;text-align:center;line-height:.96;
+    text-shadow:0 4px 0 rgba(0,0,0,.12), 0 12px 30px rgba(0,0,0,.25);letter-spacing:-.01em;
+    font-size:clamp(38px,11vw,62px);margin-top:8px}
+  .title .lil{display:block;font-size:.42em;font-weight:600;opacity:.95;letter-spacing:.02em}
+  .subtitle{color:#fff;font-weight:600;text-align:center;margin-top:14px;opacity:.95;font-size:15px;
+    text-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .hearts{font-size:26px;text-align:center;margin-top:2px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.2))}
+  .hearts span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+  .hearts span:nth-child(2){animation-delay:.2s}.hearts span:nth-child(3){animation-delay:.4s}
+  @keyframes bob{50%{transform:translateY(-7px) rotate(-6deg)}}
+
+  /* ---- reel / carousel ---- */
+  .reel{position:relative;width:100%;height:196px;margin:30px 0 8px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .strip{display:flex;gap:12px;position:absolute;left:0;top:8px;will-change:transform}
+  .card{width:160px;height:180px;flex:none;border-radius:22px;padding:16px;color:#fff;
+    display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:0 10px 26px rgba(0,0,0,.25), inset 0 0 0 2px rgba(255,255,255,.22)}
+  .card .emo{font-size:44px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+  .card .lab{font-family:var(--disp);font-weight:600;font-size:17px;line-height:1.05}
+  .card .tg{font-size:11.5px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+  /* center pointer frame */
+  .frame{position:absolute;top:0;left:50%;transform:translateX(-50%);width:170px;height:196px;
+    border-radius:26px;box-shadow:0 0 0 4px #fff, 0 0 0 9px rgba(255,255,255,.35);pointer-events:none;z-index:3}
+  .frame::before,.frame::after{content:"";position:absolute;left:50%;transform:translateX(-50%);
+    border-left:10px solid transparent;border-right:10px solid transparent}
+  .frame::before{top:-14px;border-top:14px solid #fff}
+  .frame::after{bottom:-14px;border-bottom:14px solid #fff}
+
+  /* ---- spin button ---- */
+  .spin{font-family:var(--disp);font-weight:700;font-size:22px;color:var(--ink);background:#fff;
+    border:none;border-radius:999px;padding:18px 30px;cursor:pointer;margin-top:22px;
+    box-shadow:0 8px 0 #d9b48f, 0 14px 30px rgba(0,0,0,.3);transition:transform .08s, box-shadow .08s;
+    display:inline-flex;align-items:center;gap:10px}
+  .spin:active{transform:translateY(6px);box-shadow:0 2px 0 #d9b48f,0 8px 18px rgba(0,0,0,.3)}
+  .spin:disabled{opacity:.7;cursor:default}
+  .spin .z{animation:wiggle 1.2s ease-in-out infinite}
+  @keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+  .hint{color:#fff;font-weight:600;font-size:13px;opacity:.9;margin-top:12px;text-shadow:0 2px 6px rgba(0,0,0,.2);min-height:18px;text-align:center}
+
+  /* ---- result ---- */
+  .result{width:100%;margin-top:26px;background:var(--paper);border-radius:26px;padding:20px;
+    box-shadow:0 18px 50px rgba(0,0,0,.3);display:none;animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
+  .result.show{display:block}
+  @keyframes pop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+  .won-eye{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--p1)}
+  .won-title{font-family:var(--disp);font-weight:700;font-size:26px;line-height:1.05;margin-top:6px;color:var(--ink)}
+  .won-tag{font-weight:700;font-size:13px;color:#8a5a86;margin-top:3px}
+  .player{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin-top:16px;background:#000}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .result-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .yt,.again{flex:1;min-width:150px;text-align:center;border-radius:14px;padding:14px;font-family:var(--disp);
+    font-weight:600;font-size:16px;cursor:pointer;border:none;text-decoration:none}
+  .yt{background:#ff0033;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .again{background:var(--ink);color:#fff}
+  .again:active,.yt:active{transform:translateY(2px)}
+
+  .foot{color:#fff;text-align:center;margin-top:26px;font-size:12.5px;font-weight:600;opacity:.9;line-height:1.6;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .foot b{font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="title"><span class="lil">i love</span>nwantiti<span class="lil">too much</span></h1>
+  <div class="hearts"><span>❤️</span><span>🎶</span><span>💃</span></div>
+  <p class="subtitle">one button · one destiny · infinite <em>ah ah ah</em></p>
+
+  <div class="reel" id="reel">
+    <div class="strip" id="strip"></div>
+    <div class="frame"></div>
+  </div>
+
+  <button class="spin" id="spinBtn"><span class="z">🎲</span> spin the wheel</button>
+  <div class="hint" id="hint">tap it. trust the process.</div>
+
+  <div class="result" id="result"></div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+// Verified Love Nwantiti covers/remixes (YouTube). tag = flavor, emo/color = card style.
+const VERSIONS = [
+  {id:'MxjrsDV8Aeo', label:'North African Remix', tag:'ft. ElGrandeToto · official', emo:'🌍', c:['#ff5e8a','#a45cff']},
+  {id:'GQvAhPA394o', label:'North African Remix', tag:'the classic audio', emo:'🔥', c:['#ff9d3c','#ff5e8a']},
+  {id:'D-YDEyuDxWU', label:'Ah Ah Ah Remix', tag:'ft. Joeboy & Kuami Eugene', emo:'🎉', c:['#37d9c9','#a45cff']},
+  {id:'QEbBuW8u1bA', label:'Acoustic Version', tag:'CKay, unplugged', emo:'🎸', c:['#a45cff','#ff5e8a']},
+  {id:'ZjA7g8KYUMA', label:'Slowed + Reverb', tag:'north african, in a dream', emo:'🌙', c:['#5b6cff','#a45cff']},
+  {id:'o-eiqqawRPY', label:'Slowed & Reverb', tag:'even slower, even dreamier', emo:'💫', c:['#7a5cff','#37d9c9']},
+  {id:'0yeqbBYhQtY', label:'Best Part, Looped', tag:'just the chorus forever', emo:'🔁', c:['#ff5e8a','#ffd23f']},
+  {id:'cNj5DzYz2jc', label:'North African · Lyrics', tag:'sing along, paroles', emo:'🎤', c:['#ff9d3c','#a45cff']},
+  {id:'mHt8yORS34I', label:'Acoustic Cover', tag:'by AiSh', emo:'🫶', c:['#37d9c9','#5b6cff']},
+  {id:'Y7Iulrc5fHM', label:'Acoustic Cover', tag:'by AiSh · lyrics', emo:'✨', c:['#ffd23f','#ff9d3c']},
+  {id:'Aw224DiSPZ4', label:'Acoustic Cover', tag:'by Will Gittens', emo:'🎹', c:['#a45cff','#37d9c9']},
+  {id:'Ei0E5aRObZk', label:'Acoustic Cover', tag:'soft & sweet', emo:'🍯', c:['#ff9d3c','#ffd23f']},
+  {id:'aq0heYHQOuU', label:'Ah Ah Ah Cover', tag:'remix cover by Lesha', emo:'🎧', c:['#ff5e8a','#5b6cff']},
+  {id:'kNth1B8mFeM', label:'Cover / Remix', tag:'a hidden gem 💎', emo:'💎', c:['#37d9c9','#ffd23f']},
+  {id:'VCXhnQd2XYk', label:'Acoustic Remix', tag:'a different feel', emo:'🌸', c:['#ff5e8a','#a45cff']},
+  {id:'f8HA89fH-9k', label:'Amapiano Edit', tag:'by Donpablobeatxz', emo:'🪩', c:['#5b6cff','#37d9c9']},
+  {id:'D1R6oFUpOU4', label:"Hunter's Amapiano Remix", tag:'log drums incoming', emo:'🥁', c:['#a45cff','#ff9d3c']},
+  {id:'wzlo8kCigfo', label:'Mashakes Amapiano Remix', tag:'yano flavour', emo:'🎛️', c:['#37d9c9','#ff5e8a']},
+  {id:'XNAoR1w1ySM', label:'Amapiano Remix', tag:'Lenny B & Tapout', emo:'🌴', c:['#ffd23f','#37d9c9']},
+  {id:'htiXo6KSPLo', label:'Zen Amapiano Remix', tag:'smooth operator', emo:'🧘', c:['#5b6cff','#a45cff']},
+  {id:'0G7Il5LsbUA', label:'Amapiano Remix', tag:'by Lord Shange', emo:'👑', c:['#ff9d3c','#ff5e8a']},
+  {id:'kKX5C4tEcdg', label:'Amapiano Remix', tag:'Kabza x DJ Kash', emo:'🎶', c:['#a45cff','#5b6cff']},
+  {id:'2KUYM0NNasg', label:'Sped-Up Edit', tag:'ah-ah-ah but faster', emo:'⚡', c:['#ff5e8a','#ffd23f']},
+];
+
+const CARD_W = 172;            // 160 card + 12 gap
+const LOOPS  = 6;              // full passes before landing
+const strip  = document.getElementById('strip');
+const reel   = document.getElementById('reel');
+const btn    = document.getElementById('spinBtn');
+const hint   = document.getElementById('hint');
+const result = document.getElementById('result');
+let spinning = false, seen = new Set();
+
+const cardHTML = v => `<div class="card" style="background:linear-gradient(150deg,${v.c[0]},${v.c[1]})">
+    <div class="emo">${v.emo}</div>
+    <div><div class="lab">${v.label}</div><div class="tg">${v.tag}</div></div>
+  </div>`;
+
+// idle: show a soft repeating strip centered-ish
+function idleStrip(){
+  const reps = 4;
+  strip.style.transition='none';
+  strip.innerHTML = Array.from({length:VERSIONS.length*reps},(_,i)=>cardHTML(VERSIONS[i%VERSIONS.length])).join('');
+  strip.style.transform = `translateX(${reel.clientWidth/2 - CARD_W/2 - CARD_W*VERSIONS.length}px)`;
+}
+idleStrip();
+window.addEventListener('resize', ()=>{ if(!spinning) idleStrip(); });
+
+const HINTS = ['destiny is loading…','the ancestors are deciding…','ah… ah… ah…','consulting the nwantiti gods…','shuffling the vibes…'];
+
+function spin(){
+  if(spinning) return;
+  spinning = true;
+  btn.disabled = true;
+  result.classList.remove('show');
+  hint.textContent = HINTS[Math.floor(Math.random()*HINTS.length)];
+
+  const chosen = Math.floor(Math.random()*VERSIONS.length);
+  const total  = LOOPS*VERSIONS.length + chosen + 1;   // last card == chosen
+  // build a long strip and start it centered on card 0
+  strip.style.transition='none';
+  strip.innerHTML = Array.from({length:total},(_,i)=>cardHTML(VERSIONS[i%VERSIONS.length])).join('');
+  const center = reel.clientWidth/2 - CARD_W/2;
+  strip.style.transform = `translateX(${center}px)`;
+  void strip.offsetWidth;                               // reflow so the next transform animates
+  strip.style.transition = 'transform 4.3s cubic-bezier(.11,.75,.16,1)';
+  strip.style.transform  = `translateX(${center - (total-1)*CARD_W}px)`;
+
+  const done = ()=>{ strip.removeEventListener('transitionend', done); reveal(VERSIONS[chosen]); };
+  strip.addEventListener('transitionend', done);
+}
+
+function reveal(v){
+  seen.add(v.id);
+  spinning = false;
+  btn.disabled = false;
+  hint.textContent = 'ahhh, a classic. spin again?';
+  result.innerHTML = `
+    <div class="won-eye">your destiny is</div>
+    <div class="won-title">${v.label}</div>
+    <div class="won-tag">${v.tag}</div>
+    <div class="player">
+      <iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+        title="${v.label}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="result-actions">
+      <a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+      <button class="again" onclick="spin()">🎲 spin again</button>
+    </div>`;
+  result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth', block:'nearest'});
+  updateFoot();
+}
+function updateFoot(){
+  document.getElementById('foot').innerHTML =
+    `you’ve discovered <b>${seen.size}</b> of <b>${VERSIONS.length}</b> versions of the same beautiful song.<br>made with ❤️ for a roommate who loves nwantiti too much.`;
+}
+updateFoot();
+btn.addEventListener('click', spin);
+</script>
+</body>
+</html>
